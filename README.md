@@ -58,6 +58,16 @@ lean BressanCore.lean
 ```
 Verifies all 7 theorems with exit code 0 and prints standard axioms only (`propext`, `Classical.choice`, or no axioms).
 
+## Methodology, AI Disclosure & Acknowledgments
+
+In accordance with arXiv and standard mathematical research transparency conventions (where AI systems are transparently disclosed and credited rather than listed as co-authors, and the human author takes full scholarly responsibility):
+
+- **Human direction & authorship:** Pranav Bijwe conceived the research effort, designed the hybrid discovery-and-verification workflow, made all strategic decisions, and assumes full responsibility for all results.
+- **Exploratory optimization & drafting:** **DeepSeek (`deepseek-v4.1-flash`)** (via OpenCode) performed exploratory LP/variational optimization of variable-$\alpha$ double bubbles, tested nondecreasing marginal profiles, and drafted initial scripts and text.
+- **Orchestration, proof refinement & independent skeptical audit:** **Google Antigravity (Gemini / Neon)** coordinated the multi-agent workflow, performed blind first-principles mathematical auditing, supplied the analytical monotonicity proof and continuity-free step-marginal proof, authored the zero-float-slip 40-digit `mpmath.iv` verifier, and audited the Lean 4.37.0 formalization and LaTeX manuscript.
+
+**Verification principle:** No mathematical claim in this repository rests on LLM trust. Every result is backed by deterministic, independently executable verification (`verify_bressan_N240_exact.py` + `BressanCore.lean`) reproducible on any machine in under 6 seconds.
+
 ## References
 - A. Bressan and L. Talamini, *On the minimum speed for a fire blocking problem*, `arXiv:2610.36919v1` [math.OC], October 28, 2026.
 - G. R. Lawlor, *Double bubbles for immiscible fluids in $\mathbb{R}^n$*, J. Geom. Anal. **24** (2014), 190–204 (`arXiv:1212.4580`).

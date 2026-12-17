@@ -384,6 +384,39 @@ All non-arithmetic theorems depend only on the standard Lean axioms
 \texttt{propext} and \texttt{Classical.choice}; the arithmetic witness and
 quotient-positivity lemma depend on no axioms.
 
+\section{Methodology, AI-assistance disclosure, and reproducibility}
+This work was developed by the author using an AI-assisted mathematical
+research and verification workflow combining two distinct roles:
+\begin{enumerate}
+\item \emph{Exploratory search and drafting:} DeepSeek
+(\texttt{deepseek-v4.1-flash}, run via OpenCode) was used to explore
+variable-weight double-bubble LP relaxations, test nondecreasing marginal
+profiles, and draft initial verification scripts and exposition.
+\item \emph{Orchestration, mathematical refinement, and adversarial audit:}
+Google Antigravity (Gemini / Neon) was used to direct the multi-agent search,
+critically audit every geometric and measure-theoretic step, supply the
+continuity-free step-marginal proof \eqref{eq:step3} and the complete
+analytical monotonicity proof of Lemma~\ref{lem:mono}, author the independent
+zero-float-slip 40-digit \texttt{mpmath.iv} verifier, and audit the
+Lean~4.37.0 formalization and manuscript.
+\end{enumerate}
+Crucially, no mathematical claim in this paper relies on the authority of any
+language model: every inequality is justified either by explicit elementary
+proof in Sections~\ref{sec:alpha}--\ref{sec:cert} or by deterministic,
+independently executable machine-checked artifacts
+(\texttt{verify\_bressan\_N240\_exact.py} and \texttt{BressanCore.lean}),
+available publicly at
+\url{https://github.com/pranavbijwe/bressan-fire-confinement-record}.
+Consistent with arXiv and standard mathematical publishing guidelines, AI
+systems are acknowledged here rather than listed as co-authors, and the human
+author assumes full scholarly responsibility for the paper.
+
+\section*{Acknowledgments}
+The author thanks the developers of Lean~4, \texttt{mpmath}, SciPy/HiGHS,
+DeepSeek (\texttt{deepseek-v4.1-flash}), and Google Antigravity (Gemini /
+Neon) for the tools and AI systems that enabled the discovery, adversarial
+auditing, and formal verification of this bound.
+
 \section{Conclusion}
 Combining general-$\alpha$ weighted double-bubble barrier counting, the exact
 analytical monotonicity of Lemma~\ref{lem:mono}, the continuity-free
