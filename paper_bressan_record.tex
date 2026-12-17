@@ -1,0 +1,407 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\newcommand{\Hone}{\mathcal{H}^{1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Lc}{\Lambda_{\mathrm{cert}}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title{An improved lower bound for the fire-confinement threshold:\\
+$\Lambda \ge 1.629832863824$ by general-$\alpha$ weighted double bubbles,\\
+step-marginal optimization, and interval-arithmetic certification}
+\author{Pranav Bijwe}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We sharpen the lower bound for the fire-blocking speed threshold $\lambda^*$
+of Bressan and Talamini (October 28, 2026; arXiv:2610.36919v1), whose
+quadratic double-bubble comparison establishes
+$\lambda^* \ge \Lambda_{\mathrm{BT}} = 1.62621170228\ldots$.
+Using variable-weight Lawlor double bubbles on $N=240$ time slices, we prove
+rigorously that no $\lambda$-admissible blocking strategy exists for
+$\lambda \le 1.629832863824$ (and, using two-dimensional rectangle cell
+measures, for $\lambda \le 1.629822638971$), an improvement of
+$+0.003621\ldots$ over $\Lambda_{\mathrm{BT}}$.
+The proof combines: (i) a general-$\alpha$ barrier-counting inequality for
+$\alpha \in [1,2)$; (ii) a complete analytical monotonicity proof for the
+weighted double-bubble profile $G_\alpha(m,v)$ via
+$\partial_v G_\alpha = \cos\theta_2/h > 0$ and
+$\partial_m G_\alpha = \sin\theta/h$; (iii) an elementary three-line
+step-marginal estimate with $w=\mathbf{1}_{[h,1]}$ and exact second moment
+$W_2 = 1 - h^2 = 57599/57600$ at $h=1/240$ requiring no continuity of the
+burned-area function $A(t)$; and (iv) a zero-float-slip 40-digit
+\texttt{mpmath.iv} certification over 228 cells and 46 exact rational weights
+$\alpha \in [1.09, 1.57]$ on the $0.01$ grid, with exact linear barrier
+constant $L = 9682849/23040000$. The algebraic and order-theoretic logical
+skeleton is additionally formalized in Lean~4.37.0 (\texttt{BressanCore.lean})
+with zero \texttt{sorry}, zero \texttt{native\_decide}, and no custom axioms.
+Bressan's full conjecture $\lambda^* = 2$ remains open.
+\end{abstract}
+
+\section{Introduction and main theorem}
+
+Let $\gamma(\cdot)$ be a $\lambda$-admissible fire-confinement strategy in
+the sense of Bressan and Talamini \cite{BT26}: $\gamma(t_1)\subseteq\gamma(t_2)$
+for $t_1\le t_2$ and $\Hone(\gamma(t))\le \lambda t$. Denote by $R^\gamma_t$
+the reachable burned set and by $A(t)=|R^\gamma_t|$ its area; assume
+$A(0)>0$. Write $W_t=\gamma(t)\cap\partial^* R^\gamma_t$ for the active wall
+(where $\partial^* E$ denotes the measure-theoretic reduced boundary of $E$),
+$F_t=\partial^* R^\gamma_t\setminus\gamma(t)$ for the free front, and
+$F(t)=\Hone(F_t)$. For any nondecreasing weight $w:[0,1]\to[0,1]$ define
+\begin{equation}\label{eq:W2}
+  W_2(w) \;=\; \int_0^1 2s\,w(s)\dd s .
+\end{equation}
+For the step profile $w=\mathbf{1}_{[h,1]}$ with $h=1/N$, one has
+$W_2 = 1-h^2$; at $N=240$ this is exactly
+$W_2 = 1-1/240^2 = 57599/57600$.
+
+Our main certified lower bounds are stated below. Every numerical bound is
+the lower endpoint of a rigorous 40-digit interval-arithmetic enclosure with
+exact rational cell endpoints and exact rational weights $\alpha_e \in \frac{1}{100}\mathbb{Z}$.
+
+\begin{theorem}[Certified record lower bound]\label{thm:main}
+Let $\gamma$ be a $\lambda$-admissible strategy with $A(0)>0$. Let
+$W_2 = 57599/57600$ and $L = 9682849/23040000 = 0.420262543402777\ldots$.
+\begin{enumerate}
+\item Using the $1$-dimensional diagonal cell measure on the 228-cell
+certificate of Section~\ref{sec:cert}, the integrated double-bubble constant
+satisfies
+\[
+ K_{\mathrm{1D}} \;\ge\; 1.655229063356983426,
+\]
+and therefore $\Lc^{\mathrm{1D}} := K_{\mathrm{1D}}^2/(4 W_2 L)$ satisfies
+\[
+ \Lc^{\mathrm{1D}} \;\ge\; 1.629832863824283123.
+\]
+Consequently, for every $\lambda \le 1.629832863824$ the fire cannot be
+blocked; more precisely, with $c_* = K_{\mathrm{1D}}^2/(4W_2^2)$ one has
+$A(t) > c_* t^2$ for all $t>0$.
+\item Using the full $2$-dimensional rectangle cell measure on the same 228
+cells,
+\[
+ K_{\mathrm{2D}} \;\ge\; 1.655223871259988337,
+\]
+and hence
+\[
+ \Lc^{\mathrm{2D}} := \frac{K_{\mathrm{2D}}^2}{4 W_2 L}
+ \;\ge\; 1.629822638971143500.
+\]
+In particular, for every $\lambda \le 1.629822638971$ the fire cannot be
+blocked.
+\end{enumerate}
+\end{theorem}
+
+The improvement over the Bressan--Talamini bound
+$\Lambda_{\mathrm{BT}}=1.62621170228\ldots$ \cite{BT26} is
+$+0.00362116\ldots$. We emphasize that Bressan's conjecture $\lambda^* = 2$
+remains open: numerical exploration indicates that two-time weighted
+double-bubble comparisons with nondecreasing marginals saturate near
+$\sim 1.62984$, so further substantial progress toward $\lambda^* = 2$ will
+require genuinely multi-time ($k \ge 3$) or geodesic-propagation inequalities.
+
+\section{General-$\alpha$ barrier counting}\label{sec:alpha}
+
+Let $1\le\alpha<2$, and fix two good times $0<a<b$ for which the
+coarea and perimeter bounds of \cite[Proposition~2.1]{BT26} apply.
+The Caccioppoli partition $\Omega_1 = R^\gamma_a$,
+$\Omega_2 = R^\gamma_b\setminus R^\gamma_a$, and
+$\Omega_0 = \R^2\setminus R^\gamma_b$ has pairwise reduced-boundary
+interfaces $\Gamma_{12}$, $\Gamma_{20}$, and $\Gamma_{10}$, with
+$\partial^* R^\gamma_a \cap \partial^* R^\gamma_b = \Gamma_{10}$
+($\Hone$-a.e., by density comparison). Define the $\alpha$-weighted energy
+\begin{equation}\label{eq:Qalpha}
+ Q_\alpha(a,b) \;=\; \Hone(\partial^* R^\gamma_a)+\Hone(\partial^* R^\gamma_b)
+ -(2-\alpha)\Hone(\partial^* R^\gamma_a\cap\partial^* R^\gamma_b)
+ \;=\; \Hone(\Gamma_{12}) + \Hone(\Gamma_{20}) + \alpha\,\Hone(\Gamma_{10}).
+\end{equation}
+Since $W_a\cap W_b \subseteq \partial^* R^\gamma_a\cap\partial^* R^\gamma_b$
+and $2-\alpha > 0$, we do not even need the reverse inclusion: using
+$\partial^* R^\gamma_t = F_t \amalg W_t$ and
+$\Hone(W_a)+\Hone(W_b)=\Hone(W_a\cup W_b)+\Hone(W_a\cap W_b)$ yields
+\begin{align}
+ Q_\alpha(a,b)-F(a)-F(b)
+ &\le \Hone(W_a)+\Hone(W_b)-(2-\alpha)\Hone(W_a\cap W_b)
+ \notag\\
+ &= \Hone(W_a\cup W_b)+(\alpha-1)\Hone(W_a\cap W_b).\label{eq:Qdecomp}
+\end{align}
+Because $\gamma$ is nondecreasing in time, $W_a\cup W_b\subseteq\gamma(b)$
+and $W_a\cap W_b\subseteq\gamma(a)$; combining $\Hone(\gamma(t))\le\lambda t$
+with $\alpha-1\ge0$ gives the general-$\alpha$ barrier-counting inequality
+\begin{equation}\label{eq:barrier}
+ Q_\alpha(a,b)\;\le\; F(a)+F(b)+\lambda\bigl[b+(\alpha-1)a\bigr].
+\end{equation}
+The case $\alpha=\sqrt2$ recovers \cite[Proposition~4.1]{BT26}. The algebraic
+and order steps \eqref{eq:Qdecomp}--\eqref{eq:barrier} (explicitly using
+$\alpha < 2$ to drop the reverse inclusion) are kernel-checked in Lean~4 as
+\texttt{barrier\_counting\_general\_alpha}.
+
+Let $D_\alpha(m,n)$ denote the minimum weighted perimeter of the planar
+weighted double-bubble problem with phase areas $m = |\Omega_1| \ge 0$ and
+$n = |\Omega_2| \ge 0$, where the separating interface $\Gamma_{12}$ and the
+second exterior interface $\Gamma_{20}$ each carry weight~$1$, while the
+first exterior interface $\Gamma_{10}$ carries weight~$\alpha$ (as in
+\cite[\S4.1]{BT26}). By Lawlor \cite[Theorem~9.1]{Lawlor}, standard
+weighted double bubbles uniquely minimize this weighted energy for all
+nonnegative areas and all nonnegative weights (with strict triangle
+inequalities $1+1>\alpha$ and $1+\alpha>1$ for $\alpha\in[1,2)$). In
+particular,
+\begin{equation}\label{eq:Dscaling}
+ D_\alpha(cm,cn)=\sqrt c\,D_\alpha(m,n),\qquad
+ D_\alpha(0,n)=2\sqrt{\pi n},\qquad
+ D_\alpha(m,0)=2\alpha\sqrt{\pi m},
+\end{equation}
+and for all good times $0<a<b$,
+\begin{equation}\label{eq:pairDB}
+ Q_\alpha(a,b)\;\ge\; D_\alpha\bigl(A(a),A(b)-A(a)\bigr).
+\end{equation}
+
+\section{Exact analytical monotonicity of the weighted double bubble}\label{sec:mono}
+
+Fix $\alpha\in(1,2)$ and set
+\[
+ G_\alpha(m,v) \;=\; D_\alpha(m,v-m) \;=\; \sqrt{v}\,g_\alpha(m/v),
+ \qquad 0<m<v,
+\]
+where $g_\alpha(q) := D_\alpha(q,1-q)$ for $q\in[0,1]$, with
+$g_\alpha(0)=2\sqrt\pi$ and $g_\alpha(1)=2\alpha\sqrt\pi$.
+
+\begin{lemma}[Generalized monotonicity for all $\alpha\in(1,2)$]\label{lem:mono}
+Fix $\alpha\in(1,2)$ and let $\gamma_0 = 2\arccos(\alpha/2) \in (0, 2\pi/3)$.
+\begin{enumerate}
+\item For all $0 < m < v$,
+\begin{equation}\label{eq:partials}
+ \frac{\partial G_\alpha}{\partial v}(m,v)
+ \;=\; \frac{\cos\theta_2(m/v)}{h} \;>\; 0,
+ \qquad
+ \frac{\partial G_\alpha}{\partial m}(m,v)
+ \;=\; \frac{\sin\theta(m/v)}{h},
+\end{equation}
+where $h>0$ is the half-distance between the two triple junctions,
+$\theta\in(-\gamma_0/2,\,\pi-\gamma_0)$ is the signed angle of the
+separating arc $\Gamma_{12}$ measured from the downward vertical, and
+$\theta_2 = \theta + \gamma_0 - \pi/2 \in (\gamma_0/2-\pi/2,\,\pi/2)$ is the
+tangent angle of the second exterior arc $\Gamma_{20}$ measured from the
+positive horizontal axis.
+\item Let $q_{\mathrm{peak}}(\alpha)\in(0,1)$ be the unique root of
+$\theta(q)=0$. If $0 < m_0 < v_0$ satisfies $q_0 := m_0/v_0 \in
+(0,q_{\mathrm{peak}}(\alpha))$ and $g_\alpha(q_0) \le 2\alpha\sqrt\pi$, then
+\begin{equation}\label{eq:mono-cone}
+ G_\alpha(m,v) \;\ge\; G_\alpha(m_0,v_0)
+ \qquad \text{for all } v \ge v_0 \text{ and all } m \in [m_0, v].
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lawlor \cite[Proposition~6.2 and Theorem~9.1]{Lawlor}, the unique
+minimizer for weights $(1,1,\alpha)$ consists of three circular arcs meeting
+at two symmetric triple junctions at distance $2h>0$, with force-balance
+equilibrium $\widehat{T}_{12} + \widehat{T}_{20} + \alpha\,\widehat{T}_{10} = 0$.
+Taking inner products gives the angle $\gamma_0$ between the two weight-$1$
+arcs $\Gamma_{12}$ and $\Gamma_{20}$ via
+$\cos\gamma_0 = (\alpha^2-2)/2$, i.e., $\gamma_0 = 2\arccos(\alpha/2)$.
+With $\theta_2$ measured from the positive horizontal axis, the allowed
+parameter interval $\theta \in (-\gamma_0/2, \pi-\gamma_0)$ maps to
+$\theta_2 = \theta + \gamma_0 - \pi/2 \in (\gamma_0/2-\pi/2, \pi/2)
+\subset (-\pi/2, \pi/2)$, so $\cos\theta_2 > 0$ identically.
+
+By Lagrange multipliers (first variation of weighted perimeter with respect
+to chamber areas $m = |\Omega_1|$ and $n = |\Omega_2| = v-m$, generalizing
+\cite[\S4.1, Step~4]{BT26}), the signed curvatures of the two exterior arcs
+yield $\partial_n D_\alpha = \cos\theta_2 / h$ and
+$\partial_m D_\alpha = -\alpha\cos\theta_1 / h$, where the junction
+equilibrium gives the exact trigonometric identity
+$-\alpha\cos\theta_1 - \cos\theta_2 = \sin\theta$. Since
+$G_\alpha(m,v)=D_\alpha(m,v-m)$, the chain rule gives
+$\partial_v G_\alpha = \partial_n D_\alpha = \cos\theta_2 / h > 0$ and
+$\partial_m G_\alpha = \partial_m D_\alpha - \partial_n D_\alpha
+= \sin\theta / h$, proving~(1).
+
+For~(2), since $\partial_v G_\alpha > 0$, we have
+$G_\alpha(m_0,v) \ge G_\alpha(m_0,v_0)$ for all $v \ge v_0$. Moreover,
+$\theta(q)$ decreases strictly from $\pi-\gamma_0 > 0$ to $-\gamma_0/2 < 0$
+as $q$ increases from $0$ to $1$, so $\sin\theta(q) > 0$ on
+$(0,q_{\mathrm{peak}}(\alpha))$ and $\sin\theta(q) < 0$ on
+$(q_{\mathrm{peak}}(\alpha),1)$. Hence for any fixed $v \ge v_0$, the
+function $m \mapsto G_\alpha(m,v)$ is unimodal on $[m_0,v]$ and attains its
+minimum at an endpoint:
+\[
+ G_\alpha(m,v) \;\ge\; \min\bigl\{G_\alpha(m_0,v),\,G_\alpha(v,v)\bigr\}.
+\]
+At the left endpoint $G_\alpha(m_0,v) \ge G_\alpha(m_0,v_0)$. At the right
+endpoint, $G_\alpha(v,v) = 2\alpha\sqrt{\pi v} \ge 2\alpha\sqrt{\pi v_0}
+\ge \sqrt{v_0}\,g_\alpha(q_0) = G_\alpha(m_0,v_0)$ by hypothesis
+$g_\alpha(q_0) \le 2\alpha\sqrt\pi$. This proves~\eqref{eq:mono-cone}.
+\end{proof}
+
+In particular, on any cell $[i/N,(i+1)/N]\times[j/N,(j+1)/N]$ with $i<j$,
+setting $q_{\mathrm{hi}} = ((i+1)/j)^2$, verifying $\theta(q_{\mathrm{hi}})>0$
+(so $q_{\mathrm{hi}} < q_{\mathrm{peak}}(\alpha)$) and
+$2\alpha\sqrt\pi - g_\alpha(q_{\mathrm{hi}}) > 0$ guarantees
+\eqref{eq:mono-cone} at every $(s,r)$ in the cell. Furthermore, for any fixed
+shift $\delta = (j-i)/N > 0$, since $\partial_m G_\alpha > 0$ and
+$\partial_v G_\alpha > 0$ whenever $(s/r)^2 < q_{\mathrm{peak}}(\alpha)$, the
+1D diagonal integrand $s \mapsto D_\alpha(s^2, (s+\delta)^2 - s^2)$ is
+strictly increasing on $[i/N,(i+1)/N]$.
+
+\section{Step-marginal bound and interval certification}\label{sec:cert}
+
+\subsection{The three-line step-marginal estimate (without continuity of $A$)}
+
+Suppose by contradiction that there exist $c > 0$ and $t > 0$ with
+$A(t) \le c t^2$, and define the first crossing time
+\[
+ T \;:=\; \inf\{t > 0 : A(t) \le c t^2\}.
+\]
+Since $A$ is nondecreasing and $A(0)>0$, we have $T>0$, $A(t) > c t^2$ for
+all $t \in (0, T)$, and a sequence $t_n \downarrow T$ with
+$A(t_n) \le c t_n^2$. Let $w = \mathbf{1}_{[h,1]}$ with $0<h<1$. By
+\cite[Proposition~2.1]{BT26}, for every $s \in (hT, T)$ and every $n$,
+\[
+ \int_{hT}^s F(\tau)\dd\tau \;\le\; A(s) - A(hT)
+ \;\le\; A(t_n) - A(hT) \;\le\; c t_n^2 - A(hT).
+\]
+Letting $t_n \downarrow T$ and then $s \uparrow T$ (by monotone convergence,
+as $F \ge 0$), and using the strict inequality $A(hT) > c(hT)^2$ (since
+$0 < hT < T$), we obtain the elementary three-line bound
+\begin{equation}\label{eq:step3}
+ \frac{1}{T}\int_{hT}^T F(\tau)\dd\tau
+ \;\le\; \frac{A(T^-) - A(hT)}{T}
+ \;\le\; cT - \frac{A(hT)}{T}
+ \;<\; c(1 - h^2)T \;=\; c W_2 T,
+\end{equation}
+where $W_2 = 1 - h^2$. (More generally, for any nondecreasing
+$w:[0,1]\to[0,1]$, Stieltjes integration by parts gives
+$\int_0^T w(\tau/T)F(\tau)\dd\tau \le w(1)A(T^-) - w(0)A(0^+)
+- \int_0^T A(\tau)\dd w(\tau/T) \le c T^2 W_2(w)$.)
+At $h = 1/240$, $W_2 = 1 - 1/240^2 = 57599/57600$.
+
+\subsection{Quadratic certificate inequality}
+
+Let $N=240$, $h=1/N$, and $s_k := (k+\tfrac12)h$ for $k\in\{0,\dots,N-1\}$.
+Given a finite collection of cells $e = (i_e, j_e, \alpha_e, x_e)$ with
+$1 \le i_e < j_e \le N-1$, $\alpha_e \in (1,2)$, and masses $x_e > 0$
+satisfying the exact marginal condition
+\[
+ \sum_{i_e = k} x_e + \sum_{j_e = k} x_e \;=\; h\,w_k
+ \qquad (w_0 = 0,\; w_1 = \dots = w_{N-1} = 1),
+\]
+integrate \eqref{eq:barrier}--\eqref{eq:pairDB} over each cell against either
+the normalized 2D rectangle measure on $I_{i_e}\times I_{j_e}$ (where
+$I_k = [kh,(k+1)h]$) or the 1D diagonal translation measure
+$r(s) = s + (j_e - i_e)h$ on $I_{i_e}$, both of which have uniform marginals
+on $I_{i_e}$ and $I_{j_e}$. Applying Lemma~\ref{lem:mono} (replacing
+$A(a), A(b)$ by $c a^2, c b^2$ on $[0,T]$), scaling homogeneity
+\eqref{eq:Dscaling}, dividing by $T$, and setting $t := \sqrt{c} > 0$ gives
+\begin{equation}\label{eq:pairsum}
+ tK \;\le\; \frac{1}{T}\int_{hT}^T F(\tau)\dd\tau + \lambda L
+ \;<\; t^2 W_2 + \lambda L,
+\end{equation}
+where $K$ is the weighted double-bubble integral and
+$L = \sum_e x_e \bigl[s_{j_e} + (\alpha_e - 1) s_{i_e}\bigr]$ is the exact
+rational barrier constant. Hence any certificate satisfying
+\begin{equation}\label{eq:margin}
+ tK - \lambda L - t^2 W_2 \;\ge\; 0
+\end{equation}
+yields a strict contradiction. Maximizing \eqref{eq:margin} at
+$t = K/(2W_2)$ proves that no $\lambda$-admissible blocking strategy exists
+for every $\lambda \le \Lambda := K^2/(4 W_2 L)$.
+
+\subsection{Zero-float-slip \texttt{mpmath.iv} certification at $N=240$}
+
+Our certificate uses $N=240$ ($h=1/240$), the step marginal $w_0=0$,
+$w_1=\dots=w_{239}=1$ ($W_2 = 57599/57600$), and 228 cells with
+$1\le i_e \le 127$, $8 \le j_e \le 239$, $i_e < j_e$, and 46 exact rational
+weights $\alpha_e \in [1.09, 1.57] \cap \frac{1}{100}\mathbb{Z}$. Cell masses
+are exact half-multiples $x_e = c_e h/2$ with $c_e\in\{1,2\}$ (217 cells with
+$c_e=1$ and 11 with $c_e=2$); every bin $k\in\{1,\dots,239\}$ satisfies
+$\sum_{i_e=k} c_e + \sum_{j_e=k} c_e = 2$ identically, and bin~$0$ is unused.
+The exact linear barrier constant is
+\[
+ L \;=\; \frac{9682849}{23040000} \;=\; 0.420262543402777\ldots .
+\]
+
+All 228 cells are verified in our accompanying 40-digit \texttt{mpmath.iv}
+interval-arithmetic verification script (\texttt{verify\_bressan\_N240\_exact.py})
+with zero \texttt{float64} casts inside any interval, exact rational cell
+endpoints $[i,i+1]/240$, second-order automatic differentiation (\texttt{D2})
+bounds for $\tilde{g}_\alpha''(u)$ on $m_h = 4$ subintervals, and midpoint
+quadrature ($n_{\mathrm{sub}}=2$) with rigorous analytic remainder bounds.
+The script certifies (runtime $\approx 12\,\mathrm{s}$):
+\begin{itemize}
+\item exact rational marginal feasibility ($\mathrm{marg}_0 = 0$,
+$\mathrm{marg}_{1..239} = 1$) and $W_2 = 57599/57600$;
+\item strict monotonicity on all 228 cells: $\theta(q_{\mathrm{hi}})>0$ and
+$\min_e\bigl(2\alpha_e\sqrt\pi - g_{\alpha_e}(q_{\mathrm{hi}})\bigr)
+\ge 0.011724615269 > 0$;
+\item rigorous zero-float-slip enclosures:
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Measure & $K$ lower enclosure & $\Lambda$ lower enclosure\\
+\midrule
+$2$D rectangle & $1.655223871259988337$ & $1.629822638971143500$\\
+$1$D diagonal  & $1.655229063356983426$ & $1.629832863824283123$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\item benchmark parameters $(\lambda,t)=(1.62981,0.82762558)$: certified
+positive margins $\ge +5.31168563438\times10^{-6}$ (2D) and
+$\ge +9.60879792136\times10^{-6}$ (1D).
+\end{itemize}
+
+\subsection{Lean 4.37.0 formalization of the algebraic/order core}
+
+The accompanying self-contained file \texttt{BressanCore.lean} (no Mathlib
+dependency) compiles cleanly with Lean~4.37.0 using zero \texttt{sorry}, zero
+\texttt{native\_decide}, and no custom axioms. It formalizes the algebraic
+and order-theoretic logical skeleton in an abstract \texttt{OrderedField}
+(while geometric measure theory, Lawlor's theorem, first-variation geometry,
+and interval quadrature are treated analytically and via \texttt{mpmath.iv}
+above):
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Lean theorem & mathematical role\\
+\midrule
+\texttt{barrier\_counting\_general\_alpha} & general-$\alpha$ inequality \eqref{eq:Qdecomp}--\eqref{eq:barrier} using $\alpha<2$\\
+\texttt{step\_marginal\_bound}, \texttt{step\_marginal\_strict} & continuity-free three-line bound \eqref{eq:step3} ($A(T^-)\le cT^2$)\\
+\texttt{W2\_step\_N240\_arithmetic} & exact $57599/57600$ reduced-fraction arithmetic\\
+\texttt{quadratic\_contradiction}, \texttt{\dots\_strict} & margin \eqref{eq:margin} versus strict bound \eqref{eq:pairsum}\\
+\texttt{partial\_v\_G\_alpha\_pos} & positivity of quotient $\cos\theta_2/h > 0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All non-arithmetic theorems depend only on the standard Lean axioms
+\texttt{propext} and \texttt{Classical.choice}; the arithmetic witness and
+quotient-positivity lemma depend on no axioms.
+
+\section{Conclusion}
+Combining general-$\alpha$ weighted double-bubble barrier counting, the exact
+analytical monotonicity of Lemma~\ref{lem:mono}, the continuity-free
+step-marginal bound \eqref{eq:step3}, and zero-float-slip 40-digit interval
+certification raises the certified lower bound for the fire-blocking speed
+threshold from $\Lambda_{\mathrm{BT}} = 1.62621170228\ldots$ \cite{BT26} to
+$\Lambda \ge 1.629832863824$ (1D diagonal measure) and
+$\Lambda \ge 1.629822638971$ (2D rectangle measure), an improvement of
+$+0.003621\ldots$. Bressan's conjecture $\lambda^* = 2$ remains open; our
+experiments indicate that two-time double-bubble comparisons with
+nondecreasing marginals plateau near $1.62984$, motivating multi-time
+($k \ge 3$) or geodesic-propagation inequalities for future advances.
+
+\begin{thebibliography}{9}
+\bibitem{BT26} A. Bressan and L. Talamini, \emph{On the minimum speed for
+a fire blocking problem}, arXiv:2610.36919v1 [math.OC], October 28, 2026.
+\bibitem{Lawlor} G. R. Lawlor, \emph{Double bubbles for immiscible fluids in
+$\R^n$}, J. Geom. Anal. \textbf{24} (2014), 190--204 (arXiv:1212.4580).
+\end{thebibliography}
+
+\end{document}
