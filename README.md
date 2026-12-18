@@ -1,4 +1,18 @@
-# Bressan Fire Confinement — Certified World-Record Lower Bound ($\Lambda \ge 1.629832863824$)
+# Bressan fire confinement
+
+**Pranav Bijwe · 18 December 2026**
+
+In the unrestricted planar fire model, a barrier construction speed of **1.6398402111 or less cannot confine the fire**. This includes barriers with arbitrarily many components and free switching between locations. The conjectured threshold of 2 remains open.
+
+[Read the proof](weighted-comparison/PROOF.md) · [Reproduce the checks](weighted-comparison/README.md#reproduction) · [Scope and limitations](weighted-comparison/README.md#scope-and-limitations)
+
+The argument builds on [Bressan and Talamini’s two-time comparison](https://arxiv.org/abs/2610.36919). It weights the earlier perimeter separately and uses a fourth-power integrating factor to bound the excess burned area. The resulting bound improves the previous calculation in this repository, 1.629832863824.
+
+Two independent implementations enclose the required numerical quantities using Arb. Lean 4.37.0 checks algebraic implications. The geometric and measure-theoretic arguments are given in the written proof. This work has not undergone external peer review and makes no claim of priority.
+
+## Earlier construction from 17 December 2026
+
+The files at the repository root document the earlier calculation. For the current bound, use the self-contained [weighted comparison](weighted-comparison/).
 
 [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0%20(0%20sorry)-blue)](BressanCore.lean)
 [![Interval Arithmetic](https://img.shields.io/badge/mpmath.iv-40--digit%20exact-brightgreen)](verify_bressan_N240_exact.py)
@@ -7,16 +21,16 @@
 **Author:** Pranav Bijwe  
 **Date:** December 17, 2026
 
-## Result
+## Earlier result
 
-We establish a rigorous improved lower bound for the critical blocking speed $\lambda^*$ in Alberto Bressan's planar fire confinement problem, strictly improving the October 28, 2026 record of Bressan and Talamini (`arXiv:2610.36919v1`, $\Lambda_{\mathrm{BT}} = 1.62621170228\ldots$) by **$+0.003621\ldots$**:
+The original calculation gave the following bounds.
 
 | Measure | Certified $K$ Lower Bound | Certified $\Lambda$ Lower Bound | Gain over Bressan–Talamini (Oct 2026) |
 |---|---:|---:|---:|
 | **1D diagonal translation measure** | $1.655229063356983426$ | **$\mathbf{1.629832863824283123}$** | **$+0.00362116\ldots$** |
 | **2D rectangle cell measure** | $1.655223871259988337$ | **$\mathbf{1.629822638971143500}$** | **$+0.00361093\ldots$** |
 
-*(Scope note: Bressan's full conjecture $\lambda^* = 2$ remains open. This repository certifies a rigorous, independently verified improvement to the best known lower bound.)*
+
 
 ## Key Mathematical Ingredients
 1. **General-$\alpha$ barrier-counting inequality ($\alpha \in [1, 2)$):** Using $2 - \alpha > 0$ drops the reverse boundary inclusion requirement and yields
