@@ -2,19 +2,19 @@
 
 **Pranav Bijwe · 21 December 2026**
 
-[![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0-blue)](joint-comparison/Audit.lean)
-[![Arb interval arithmetic](https://img.shields.io/badge/Arb-python--flint%200.9.0-brightgreen)](joint-comparison/boxes.py)
+[![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0-blue)](reweighted-comparison/Audit.lean)
+[![Arb interval arithmetic](https://img.shields.io/badge/Arb-python--flint%200.9.0-brightgreen)](reweighted-comparison/boxes.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Proposed lower bound for the critical construction speed: 1.6602.** The argument rules out confinement at every speed up to and including 1.6602, even when the builder can switch freely between disconnected pieces of wall. The [prize problem](https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/c/168431/files/2023/07/prize2.pdf) asks whether the threshold is exactly **2**. That question remains open.
+**Proposed lower bound for the critical construction speed: 1.6605.** The argument rules out confinement at every speed up to and including 1.6605, even when the builder can switch freely between disconnected pieces of wall. The [prize problem](https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/c/168431/files/2023/07/prize2.pdf) asks whether the threshold is exactly **2**. That question remains open.
 
-[Read the proof](joint-comparison/PROOF.md) · [Reproduce 1.6602](#reproduce-16602) · [Compare the bounds](#progression-of-bounds) · [Earlier certificates](#earlier-certificates) · [Methodology](#research-methodology-and-credits)
+[Read the proof](reweighted-comparison/PROOF.md) · [Reproduce 1.6605](#reproduce-16605) · [Compare the bounds](#progression-of-bounds) · [Earlier certificates](#earlier-certificates) · [Methodology](#research-methodology-and-credits)
 
 ## What the bound means
 
 A fire starts from a set containing an open disk and spreads at unit speed in the plane. By time $b$ the builder may have placed a rectifiable barrier $\gamma(b)$ of total length at most $\lambda b$. Built walls remain in place. The budget limits cumulative length and places no limit on the number of components. Fire paths are absolutely continuous, travel at speed at most one almost everywhere, and avoid the wall present at each time, including the endpoints.
 
-The [manuscript](joint-comparison/PROOF.md) gives a quantitative claim. For $\lambda\le 1.6602$ and **every** $b>0$, the reachable set contains a measurable subset of area greater than
+The [manuscript](reweighted-comparison/PROOF.md) gives a quantitative claim. For $\lambda\le 1.6605$ and **every** $b>0$, the reachable set contains a measurable subset of area greater than
 
 $$
 (0.875 b)^2 = 0.765625 b^2.
@@ -30,9 +30,10 @@ This area grows without bound, so no bounded region can contain the fire for all
 | 17 December | 1.629822638971143500 | Average over rectangular cells of time pairs | [Original manuscript](paper_bressan_record.tex) |
 | 17 December | 1.629832863824283123 | Translate along diagonals within the same cells | [Interval certificate](verify_bressan_N240_exact.py) |
 | 18 December | 1.6398402111 | Weight the earlier perimeter separately and bound excess area on eight intervals | [Weighted comparison](weighted-comparison/PROOF.md) |
-| 21 December | **1.6602** | Use the distance the fire can travel and cap the combined contribution of both excess areas | [Joint comparison](joint-comparison/PROOF.md) |
+| 21 December | 1.6602 | Use the distance the fire can travel and cap the combined contribution of both excess areas | [Joint comparison](joint-comparison/PROOF.md) · [Replay](joint-comparison/README.md) |
+| 21 December | **1.6605** | Reduce the earlier perimeter weight and verify a new pair of geometric estimates | [Reweighted comparison](reweighted-comparison/PROOF.md) |
 
-The new bound adds **0.0203597889** to the previous public result. The two 17 December rows are alternative evaluations of one certificate. The table tracks the arguments documented here and their starting point. It makes no claim of priority. The [18 December README](EARLIER.md) preserves the earlier presentation.
+The new bound adds **0.0003** to 1.6602. Lowering the earlier perimeter weight from 1.001 to 1.0001 reduces the growth required in the final comparison. It also changes the cost of a boundary arc, so the geometric estimates have to be checked again. The area coefficient stays at 0.765625. The two 17 December rows are alternative evaluations of one certificate. The table tracks the arguments documented here and their starting point. It makes no claim of priority. The [18 December README](EARLIER.md) preserves the earlier presentation.
 
 ## How the joint comparison works
 
@@ -43,21 +44,21 @@ The new bound adds **0.0203597889** to the previous public result. The two 17 De
 **3. Combine the two excess areas.** Let $m$ and $V$ denote the earlier and later areas divided by $(tb)^2$. At a hypothetical first crossing of the quadratic area bound, the reference values are $m_0=k^2=0.164025$ and $1$. The target for the normalized boundary cost is
 
 $$
-\mathcal T(m,V)=4.64270+\min\{2.1651(m-0.164025)+0.876(V-1),\ 0.1214\}.
+\mathcal T(m,V)=4.64246+\min\{2.1610(m-0.164025)+0.8752(V-1),\ 0.1217\}.
 $$
 
-The gain from either area can make up for a smaller gain from the other. The proof only needs the sum up to a single cap, giving a constant target of **4.76410** once the cap is reached.
+The gain from either area can make up for a smaller gain from the other. The proof only needs the sum up to a single cap, giving a constant target of **4.76416** once the cap is reached.
 
-**4. Rule out a first crossing.** Suppose the area first falls to the proposed quadratic floor at time $T$. Write $B(z)=F(zT)/T^2-t^2z^2$ for the excess. The fourth-power integrating factor from the earlier proof bounds $B(k)$ from above. The new argument combines the two excesses into $W(r)=A B(kr)/k+B(r)$, with $A=1.001$. It compares $W$ backwards from its terminal left limit against $H(r)=W(1^-)r^C$. The differential inequality forces $W(k^+)<H(k)$, while the area bounds and nonnegative jumps imply $H(k)\le W(k^+)$. The contradiction excludes the crossing.
+**4. Rule out a first crossing.** Suppose the area first falls to the proposed quadratic floor at time $T$. Write $B(z)=F(zT)/T^2-t^2z^2$ for the excess. The fourth-power integrating factor from the earlier proof bounds $B(k)$ from above. The new argument combines the two excesses into $W(r)=A B(kr)/k+B(r)$, with $A=1.0001$. It compares $W$ backwards from its terminal left limit against $H(r)=W(1^-)r^C$. The differential inequality forces $W(k^+)<H(k)$, while the area bounds and nonnegative jumps imply $H(k)\le W(k^+)$. The contradiction excludes the crossing.
 
-For the full argument, read [sections 1–2](joint-comparison/PROOF.md#1-area-and-the-cost-of-two-boundaries) for the reduction and comparison, [sections 3–7](joint-comparison/PROOF.md#3-reduction-to-nested-polygons) for the geometry, and [section 8](joint-comparison/PROOF.md#8-arithmetic-verification) for the finite checks.
+For the full argument, read [sections 1–2](reweighted-comparison/PROOF.md#1-area-and-the-cost-of-two-boundaries) for the reduction and comparison, [sections 3–7](reweighted-comparison/PROOF.md#3-reduction-to-nested-polygons) for the geometry, and [section 8](reweighted-comparison/PROOF.md#8-arithmetic-verification) for the finite checks.
 
-## Reproduce 1.6602
+## Reproduce 1.6605
 
-Run from the repository root with **Python 3.15.2**, **python-flint 0.9.0**, Bash and **Lean 4.37.0**. The [replay script](joint-comparison/replay.sh) checks the exact versions. With elan installed, it selects the pinned Lean toolchain automatically.
+Run from the repository root with **Python 3.15.2**, **python-flint 0.9.0**, Bash and **Lean 4.37.0**. The [replay script](reweighted-comparison/replay.sh) checks the exact versions. With elan installed, it selects the pinned Lean toolchain automatically.
 
 ```bash
-cd joint-comparison
+cd reweighted-comparison
 python3 --version  # Python 3.15.2
 python3 -m venv .venv
 .venv/bin/python -m pip install python-flint==0.9.0
@@ -70,24 +71,24 @@ For a standalone Lean installation, replace the final command with
 LEAN=/absolute/path/to/lean LEAN_TOOLCHAIN='' PYTHON=.venv/bin/python bash replay.sh
 ```
 
-Once dependencies are installed, the replay works offline. It checks SHA-256 hashes of five verification files, enables Python assertions, runs three Python programs and two Lean files, and checks their logs. Look for **`REPLAY PASS`** at the end. Logs go to `joint-comparison/replay_logs/` by default.
+Once dependencies are installed, the replay works offline. It checks SHA-256 hashes of five verification files, enables Python assertions, runs three Python programs and two Lean files, and checks their logs. Look for **`REPLAY PASS`** at the end. Logs go to `reweighted-comparison/replay_logs/` by default.
 
 ### What the checks establish
 
 | Check | Evidence | What to inspect |
 |---|---|---|
-| Scalar inequalities | [verify.py](joint-comparison/verify.py) and [referee.py](joint-comparison/referee.py) | Arb enclosures for the geometric constants, forcing term and comparison margins |
-| Continuous parameter region | [boxes.py](joint-comparison/boxes.py) | Subdivision into boxes, with interval bounds on each feasible box |
-| Rational and algebraic steps | [Audit.lean](joint-comparison/Audit.lean) and [Check.lean](joint-comparison/Check.lean) | Seven selected implications and identities, including the secant estimate, antiderivative and coverage checks |
+| Scalar inequalities | [verify.py](reweighted-comparison/verify.py) and [referee.py](reweighted-comparison/referee.py) | Arb enclosures for the geometric constants, forcing term and comparison margins |
+| Continuous parameter region | [boxes.py](reweighted-comparison/boxes.py) | Subdivision into boxes, with interval bounds on each feasible box |
+| Rational and algebraic steps | [Audit.lean](reweighted-comparison/Audit.lean) and [Check.lean](reweighted-comparison/Check.lean) | Seven selected implications and identities, including the secant estimate, antiderivative and coverage checks |
 
-The forcing term is $\eta=0.00001036175$. The logarithmic margin exceeds $0.00002265$, and the margin ensuring the comparison function stays within the cap exceeds $0.0001068$. These signs enter the contradiction in section 2.
+The forcing term is $\eta=0.000013304375$. The logarithmic margin exceeds $0.00002136$, and the margin ensuring the comparison function stays within the cap exceeds $0.0001221$. These signs enter the contradiction in section 2.
 
-The two subdivision runs cover $1\le V\le1.065$ and share the endpoint $m=0.2201$. Each run proves one branch of the target, which suffices for the minimum. The [verification guide](joint-comparison/README.md) explains the counts.
+The two subdivision runs cover $1\le V\le1.065$ and share the endpoint $m=0.2204$. Each run proves one branch of the target, which suffices for the minimum. The [verification guide](reweighted-comparison/README.md) explains the counts.
 
 | Earlier mass $m$ | Target checked | Certified leaves | Infeasible leaves |
 |---|---|---:|---:|
-| 0.164025 to 0.2201 | Affine | 9,416 | 86 |
-| 0.2201 to 0.2400 | Constant | 2,290 | 39 |
+| 0.164025 to 0.2204 | Affine | 11,867 | 90 |
+| 0.2204 to 0.2400 | Constant | 2,565 | 39 |
 
 **Scope.** The written proof supplies the geometric and measure-theoretic arguments, including the reduction to this finite region. The interval conclusions depend on the verifier programs and Arb's outward enclosures. Lean checks selected steps under their stated hypotheses. The full argument has not been formalized in Lean or externally peer reviewed.
 
@@ -101,7 +102,7 @@ From the repository root, with the environment created above and Lean 4.37.0 ava
 
 ```bash
 cd weighted-comparison
-PYTHON="$PWD/../joint-comparison/.venv/bin/python" bash replay.sh
+PYTHON="$PWD/../reweighted-comparison/.venv/bin/python" bash replay.sh
 ```
 
 See the [reproduction instructions](weighted-comparison/README.md#reproduction), [saved logs](weighted-comparison/logs/) and [scope and limitations](weighted-comparison/README.md#scope-and-limitations).
@@ -165,6 +166,10 @@ We used numerical exploration to choose parameters, then separated the proof int
 - **Codex (Astra)** coordinated the later comparisons, refined the proof, organized independent reviews and assembled the reproducible interval and Lean checks.
 
 The AI systems assisted with discovery, drafting and review. The proof, parameters, source files and replay instructions are public so readers can inspect the reasoning and rerun the checks independently.
+
+### Related work on delaying walls
+
+The [exterior-hull and wall-accounting notes by the solved-conjectures project](https://github.com/1337isnot1337/solved-conjectures/tree/363096c060d10c0f78378ddd6acdfcf04d0c292a/research/bounty-continuation-2026-11-21/bressan-fire) prompted us to revisit how the proof charges the earlier boundary. The 1.6605 argument keeps the original arrival-time sets and their closed convex hulls. It requires neither an estimate on how long a wall remains active nor an assumption that attached loops can be removed.
 
 ## References and license
 
