@@ -1,23 +1,23 @@
 # Bressan fire confinement
 
-**Pranav Bijwe · 21 December 2026**
+**Pranav Bijwe · 23 December 2026**
 
-[![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0-blue)](envelope-comparison/AuditV23.lean)
-[![Arb interval arithmetic](https://img.shields.io/badge/Arb-python--flint%200.9.0-brightgreen)](envelope-comparison/verify_boxes_5d.py)
+[![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0-blue)](dual-multiplier-comparison/AuditV28.lean)
+[![Arb interval arithmetic](https://img.shields.io/badge/Arb-python--flint%200.9.0-brightgreen)](dual-multiplier-comparison/verify_boxes_v28.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Proposed lower bound for the critical construction speed: 1.6616.** The argument rules out confinement at every speed up to and including 1.6616, even when the builder can switch freely between disconnected pieces of wall. The [prize problem](https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/c/168431/files/2023/07/prize2.pdf) asks whether the threshold is exactly **2**. That question remains open.
+**Proposed lower bound for the critical construction speed: `833/500 = 1.6660`.** The argument rules out confinement at every speed up to and including `1.6660`, even when the builder can switch freely between disconnected pieces of wall. The [prize problem](https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/c/168431/files/2023/07/prize2.pdf) asks whether the threshold is exactly **2**. That question remains open.
 
-[Read the proof](envelope-comparison/PROOF.md) · [Reproduce 1.6616](#reproduce-16616) · [Compare the bounds](#progression-of-bounds) · [Earlier certificates](#earlier-certificates) · [Methodology](#research-methodology-and-credits)
+[Read the 1.6660 proof](dual-multiplier-comparison/PROOF.md) · [Statement check](dual-multiplier-comparison/STATEMENT_CHECK.md) · [Reproduce 1.6660](#reproduce-16660) · [Compare the bounds](#progression-of-bounds) · [Earlier certificates](#earlier-certificates) · [Methodology](#research-methodology-and-credits)
 
 ## What the bound means
 
 A fire starts from a set containing an open disk and spreads at unit speed in the plane. By time $b$ the builder may have placed a rectifiable barrier $\gamma(b)$ of total length at most $\lambda b$. Built walls remain in place. The budget limits cumulative length and places no limit on the number of components. Fire paths are absolutely continuous, travel at speed at most one almost everywhere, and avoid the wall present at each time, including the endpoints.
 
-The [manuscript](envelope-comparison/PROOF.md) gives a quantitative claim. For $\lambda\le 1.6616$ and **every** $b>0$, the reachable set contains a measurable subset of area greater than
+The [manuscript](dual-multiplier-comparison/PROOF.md) gives a quantitative claim. For $\lambda\le 833/500 = 1.6660$ and **every** $b>0$, the reachable set contains a measurable subset of area greater than
 
 $$
-(0.875 b)^2 = 0.765625 b^2.
+\left(\frac{1741}{2000}\,b\right)^2 = 0.75777025\,b^2.
 $$
 
 This area grows without bound, so no bounded region can contain the fire for all time. A larger lower bound rules out more construction speeds. It does not supply a strategy at any higher speed.
@@ -32,52 +32,55 @@ This area grows without bound, so no bounded region can contain the fire for all
 | 18 December | 1.6398402111 | Weight the earlier perimeter separately and bound excess area on eight intervals | [Weighted comparison](weighted-comparison/PROOF.md) |
 | 21 December | 1.6602 | Use the distance the fire can travel and cap the combined contribution of both excess areas | [Joint comparison](joint-comparison/PROOF.md) · [Replay](joint-comparison/README.md) |
 | 21 December | 1.6605 | Reduce the earlier perimeter weight and verify a new pair of geometric estimates | [Reweighted comparison](reweighted-comparison/PROOF.md) |
-| 21 December | **1.6616** | Exact-envelope excess cap ($I'(x)=x/Q(x)$), direct large-$V$ cap, and finite terminal ODE induction | [Envelope comparison](envelope-comparison/PROOF.md) · [Replay](envelope-comparison/README.md) |
+| 21 December | 1.6616 | Exact-envelope excess cap ($I'(x)=x/Q(x)$), direct large-$V$ cap, and finite terminal ODE induction | [Envelope comparison](envelope-comparison/PROOF.md) · [Replay](envelope-comparison/README.md) |
+| 23 December | **1.6660** (`833/500`) | Piecewise-constant BV dual multiplier with upward-only jump, three-isoperimetric overflow floor (Lemma A3), and 4-region clamped 5D box cover | [Dual-multiplier comparison](dual-multiplier-comparison/PROOF.md) · [Replay](dual-multiplier-comparison/README.md) · [Statement check](dual-multiplier-comparison/STATEMENT_CHECK.md) |
 
-The new bound adds **0.0011** to 1.6605 (and **+0.03539** over `arXiv:2610.36919`). Replacing the earlier crude excess cap with the exact one-time differential envelope $I(x(z^\pm)) - I(t) \le \log(1/z)$ (bounding $B(z^\pm)/(tz)^2 < 0.1081$) and tightening the geometric slope $G_V = 1.44$ with a direct large-$V$ cap at $U = 1.065$ pushes the verified speed to **1.6616** at $\alpha = 1.34$, $A = 1.0001$, $k = 0.405$, $t = 0.875$. The area coefficient stays at 0.765625. The table tracks the arguments documented here and their starting point. It makes no claim of priority. The [18 December README](EARLIER.md) preserves the earlier presentation.
+The new bound adds **+0.0044** to 1.6616 (and **+0.0397883** over `arXiv:2610.36919`). Replacing the terminal cell ODE with a direct 96-cell BV dual multiplier $w(u)$ supported on $[-2\Delta, 0]$ (one upward jump of $\Phi$, exact rational $\eta = 16447/3200000000 > 0$, minimum cell slack `0.169234 > 0`) and closing convexification overflow via the three-isoperimetric floor $Q_*(E,D) \ge 2\sqrt\pi(w_1\sqrt{m_K}+w_2\sqrt{V_D}+w_3\sqrt{V_D-m_E})$ pushes the verified speed to **833/500 = 1.6660** at $\alpha = 129/100$, $A = 23/20$, $k = 163/400$, $t = 1741/2000$, with **no `E_wrap` compactness or free-boundary regularity hypothesis**. The table tracks the arguments documented here and their starting point. It makes no claim of priority. The [18 December README](EARLIER.md) preserves the earlier presentation.
 
-## How the joint comparison works
+## How the 1.6660 dual-multiplier comparison works
 
-**1. Count shared wall once.** Compare the fire at times $a=kb$ and $b$, where $k=0.405$. Part of the boundary can be blocked by the same wall at both times. Accounting for that overlap gives an upper bound on a weighted boundary cost in terms of fire growth and the construction budget. The proof uses the area $F(b)$ of points with arrival time strictly below $b$, which lets it handle jumps in area.
+**1. Count shared wall once.** Compare the fire at times $a=kb$ and $b$, where $k=163/400=0.4075$, with normalized boundary cost $Q_*(E,D) = \alpha L_{10} + A L_{12} + L_{20}$ ($\alpha=1.29$, $A=1.15$). Accounting for shared wall gives an upper bound in terms of fire growth and the construction budget using $F(b)$, the area of points with arrival time strictly below $b$.
 
-**2. Use the speed limit in the geometry.** A point reached by time $b$ can be at most $b-a$ from the earlier fire's convex hull. After rescaling lengths by $tb$ with $t=0.875$, this distance is at most $0.68$. The proof passes to nested polygons, applies Lawlor's weighted double-bubble theorem, and estimates the exterior pieces and arc lengths. This gives a lower bound on the same boundary cost.
-
-**3. Combine the two excess areas.** Let $m$ and $V$ denote the earlier and later areas divided by $(tb)^2$. At a hypothetical first crossing of the quadratic area bound, the reference values are $m_0=k^2=0.164025$ and $1$. The target for the normalized boundary cost (at $\alpha=1.34$, $A=1.0001$) is
+**2. Close convexification overflow unconditionally (Lemma A3) & use the speed limit.** A point reached by time $b$ can be at most $b-a$ from the earlier fire's convex hull. Before passing to nested polygons, the exact three-isoperimetric floor ($w_1=18/25$, $w_2=57/100$, $w_3=43/100$) proves $Q_*(E,D) > \mathrm{cap}$ whenever $|\operatorname{conv}(E)| \ge M_g = 109/200$, and the direct cap + explicit Lawlor slope check $g'(\xi_{\max}) > 0$ closes $V \ge U_g = 687/500$. Inside $[m_0, M_g]\times[1, U_g]$, Lawlor's weighted double-bubble theorem, exterior-pocket estimates, and a 4-region 5D branch-and-bound (`26,296` leaves at 200-bit and 256-bit Arb) certify the clamped lower bound
 
 $$
-\mathcal T(m,V)=4.619295+\min\{2.161(m-0.164025)+1.44(V-1),\ 0.060\}.
+\mathcal T_{\mathrm{cl}}(m,V) = \frac{4696893}{1000000} + \frac{39}{20}\bigl(\min(m, M_b) - m_0\bigr) + \frac{9}{5}\bigl(\min(V, U_b) - 1\bigr).
 $$
 
-The gain from either area can make up for a smaller gain from the other. The proof only needs the sum up to a single cap, giving a constant target of **4.679295** once the cap is reached (including a direct large-$V$ cap check at $V \ge U = 1.065$).
+**3. Rule out a first crossing via a BV dual multiplier.** On the support $r = e^u \in (k^2, 1)$ of the explicit 96-cell piecewise-constant weight $w(u) \ge 0$, the exact one-time differential envelope $I(x(z^\pm)) \le I(t) + \log(1/z)$ certifies $m_{\mathrm{raw}} < M_b$ and $V_{\mathrm{raw}} < U_b$, so the clamps are strictly inactive. Integrating by parts in BV (where the singular part of $dB$ and the single upward jump of $\Phi$ both help) yields $\eta \int w(u) e^{2u}\,du \le 0$ with $\eta = 16447/3200000000 > 0$, a contradiction.
 
-**4. Rule out a first crossing.** Suppose the area first falls to the proposed quadratic floor at time $T$. Write $B(z)=F(zT)/T^2-t^2z^2$ for the excess. The exact one-time differential envelope $I'(x) = x/Q(x)$ proves $B(z^\pm)/(tz)^2 < b_{\max} = 0.1081$ on $[k,1)$. Combining both excesses into $W(r)=A B(kr)/k+B(r)$ with $A=1.0001$, small-$b$ ($b \le L/(Ct)$) contradicts $W(k^+) < H(k) \le W(k^+)$ via the logarithmic gap, while main-$b$ ($b \in [b_{\min}, b_{\max}]$) closes by exact rational cell induction on $f=B/E$ and $h=W/E$ (terminal margin $+0.006045$ at $384\times 48$ and $+0.012549$ at $768\times 96$).
+For the full argument, read [dual-multiplier-comparison/PROOF.md](dual-multiplier-comparison/PROOF.md).
 
-For the full argument, read [envelope-comparison/PROOF.md](envelope-comparison/PROOF.md).
+## Reproduce 1.6660
 
-## Reproduce 1.6616
-
-Run from the repository root with **Python 3.15.2**, **python-flint 0.9.0**, **mpmath 1.3.0**, Bash and **Lean 4.37.0**. The [replay script](envelope-comparison/replay.sh) verifies all 8 SHA-256 checksums, runs 256-bit Arb scalars/terminal + 200-bit & 256-bit Arb 5D box subdivisions + 200-bit `mpmath.iv` cross-check + 10 Lean 4.37.0 theorems.
+Run from the repository root with **Python 3.15.2**, **python-flint 0.9.0**, **mpmath 1.3.0**, Bash and **Lean 4.37.0**. The [replay script](dual-multiplier-comparison/replay.sh) verifies all 16 SHA-256 checksums, runs exact `Fraction` + 256-bit Arb dual-ODE checks, 65/65 256-bit Arb scalar checks, 63/63 true 256-bit `mpmath.iv` cross-checks, 200-bit & 256-bit Arb 5D box subdivisions (`26,296` proved leaves), `12,819` adversarial geometric falsification tests (`0` violations), and `20` Lean 4.37.0 theorems.
 
 ```bash
-cd envelope-comparison
+cd dual-multiplier-comparison
 python3 -m venv .venv
 .venv/bin/python -m pip install python-flint==0.9.0 mpmath==1.3.0
 PYTHON=.venv/bin/python bash replay.sh
 ```
 
-For a standalone Lean installation, pass `LEAN=/absolute/path/to/lean LEAN_TOOLCHAIN=''`. Look for **`REPLAY PASS`** at the end (~23 seconds total).
+For a standalone Lean installation, pass `LEAN=/absolute/path/to/lean LEAN_TOOLCHAIN=''`. Look for **`REPLAY PASS`** at the end (~13 seconds total).
 
 ### What the checks establish
 
 | Check | Evidence | What to inspect |
 |---|---|---|
-| Scalar & V23 terminal ODE | [verify_scalars_terminal.py](envelope-comparison/verify_scalars_terminal.py) & [verify_mpmath.py](envelope-comparison/verify_mpmath.py) | 256-bit Arb (32 checks) + independent 200-bit `mpmath.iv` cross-check (29 checks): exact $\eta = 20063/1600000000$, `loggap`, V23 envelope & terminal margins, large-$V$ direct cap, B1/B4, and §5/§7 bounds |
-| Continuous 5D parameter region | [verify_boxes_5d.py](envelope-comparison/verify_boxes_5d.py) | 200-bit and 256-bit Arb 5D branch-and-bound on `[m0, split]` (9,824 proved / 64 empty, min margin `1.046e-8`) and `[split, M]` (3,449 proved / 44 empty, min margin `2.674e-7`) |
-| Rational and algebraic steps | [AuditV23.lean](envelope-comparison/AuditV23.lean) | 10 Lean 4.37.0 theorems (`0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only) |
+| Exact BV dual multiplier (`96` cells) | [verify_dual_exact.py](dual-multiplier-comparison/verify_dual_exact.py) & [verify_dual_arb.py](dual-multiplier-comparison/verify_dual_arb.py) | Exact `Fraction` + 256-bit Arb: $\eta = 16447/3200000000 > 0$, `1` upward jump (`0` downward), minimum cell slack `0.16923447 > 0`, positive integral |
+| Scalar, overflow & pocket bounds | [verify_scalars_v28.py](dual-multiplier-comparison/verify_scalars_v28.py) & [verify_mpmath_v28.py](dual-multiplier-comparison/verify_mpmath_v28.py) | 65/65 256-bit Arb + 63/63 independent true 256-bit `mpmath.iv` (`mp.iv.prec=256`): $k^2/k^3$ envelopes, Lemma A3 overflow (`+0.004175`), explicit $g'(\xi_{\max}) = +0.29634 > 0$, direct cap, Region A/B, detached/enclosing, B4, $Y_*$, cutoffs |
+| Continuous 5D parameter region | [verify_boxes_v28.py](dual-multiplier-comparison/verify_boxes_v28.py) | Fixed-origin 200-bit & 256-bit Arb 5D branch-and-bound across all 4 clamped regions `R1..R4`: `26,296` proved leaves (`R1=16,158`, `R2=7,230`, `R3=1,389`, `R4=1,519`), `min_margin = 7.611e-9 > 0` |
+| Adversarial geometric sanity suite | [falsify_v28.py](dual-multiplier-comparison/falsify_v28.py) | `12,819` randomized valid shapes across 8 adversarial families (wrapped caps, non-convex annuli, crescents, bays, detached/enclosing, multi-pocket, extreme aspect): `0` violations |
+| Rational and algebraic steps | [AuditV28.lean](dual-multiplier-comparison/AuditV28.lean) | `20` Lean 4.37.0 theorems (`0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only) covering rational bounds, Lemma A3, 4-region clamped cover, envelope algebra, BV dual-multiplier contradiction, and B4/$Y_*$ weights |
 
-**Scope.** The written proof supplies the geometric and measure-theoretic arguments, including the reduction to this finite region. The interval conclusions depend on the verifier programs and Arb/`mpmath.iv` outward enclosures. Lean checks 10 selected algebraic/order implications under their stated hypotheses. The full argument has not been formalized in Lean or externally peer reviewed.
+**Scope.** The written proof supplies the geometric and measure-theoretic arguments, including the reduction to this finite region. The interval conclusions depend on the verifier programs and Arb/`mpmath.iv` outward enclosures. Lean checks 20 selected algebraic, monotonicity, and discrete BV-summation implications under their stated hypotheses. The full argument has not been formalized in Lean or externally peer reviewed.
 
 ## Earlier certificates
+
+### 21 December · Envelope comparison (1.6616)
+
+The [envelope comparison](envelope-comparison/PROOF.md) certifies $\lambda \ge 1.6616$ (`envelope-comparison/replay.sh`, `13,273` 5D Arb leaves, `10` Lean 4.37.0 theorems).
 
 ### 21 December · Reweighted comparison (1.6605)
 
