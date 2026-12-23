@@ -263,11 +263,11 @@ $$
 \limsup_i P(W_i)\le P(U)+P(K_j)-P(U\cap K_j)\le P(U)+P(K_j)-p.
 $$
 
-Strict convergence on common compact support implies weak convergence of perimeter measures by local lower semicontinuity and convergence of total mass. Off $K_j$, $W_i$ agrees with $Z_i$. The closed complement of $\operatorname{int} K_j$ misses $K$, so the closed-set upper bound gives
+Strict convergence on common compact support implies weak convergence of perimeter measures by local lower semicontinuity and convergence of total mass. Off $K_j$, $W_i$ agrees with $Z_i$. The closed complement of $\mathrm{int} K_j$ misses $K$, so the closed-set upper bound gives
 
 $$
 \limsup_i |D\mathbf1_{W_i}|(\mathbb R^2\setminus K_j)
-\le |D\mathbf1_U|(\mathbb R^2\setminus\operatorname{int}K_j)
+\le |D\mathbf1_U|(\mathbb R^2\setminus\mathrm{int}K_j)
 \le |D\mathbf1_U|(\mathbb R^2\setminus K).
 $$
 
@@ -379,7 +379,7 @@ where $\mathcal T_{\rm aff}(m,V)=C_0+G_M(m-m_0)+G_V(V-1)$. The pocket estimates 
 
 ## 5. Decomposing the exterior and estimating the smaller pieces
 
-Orient the main outer loop containing $K$ counterclockwise. An excursion is a maximal open arc off $K$ with endpoints on $K$. When there are contacts, the construction in Section 3 gives shared edges and distinct excursion endpoints, or the loop equals $\partial K$. Close each excursion from $a$ to $b$ with the reverse of the positive $K$ arc from $a$ to $b$. The resulting Jordan loop and its interior lie in the filled main domain since the exterior connects to infinity. Its interior lies on the left along the excursion, hence the orientation is positive. Along the closing arc the interior is outside $K$. Connectedness of $\operatorname{int}K$ and avoidance of it by the loop show that the entire interior of $K$ is excluded.
+Orient the main outer loop containing $K$ counterclockwise. An excursion is a maximal open arc off $K$ with endpoints on $K$. When there are contacts, the construction in Section 3 gives shared edges and distinct excursion endpoints, or the loop equals $\partial K$. Close each excursion from $a$ to $b$ with the reverse of the positive $K$ arc from $a$ to $b$. The resulting Jordan loop and its interior lie in the filled main domain since the exterior connects to infinity. Its interior lies on the left along the excursion, hence the orientation is positive. Along the closing arc the interior is outside $K$. Connectedness of $\mathrm{int}K$ and avoidance of it by the loop show that the entire interior of $K$ is excluded.
 
 The winding number about a fixed interior point of $K$ is therefore zero for each closed excursion. Its open part has the same angular increment as the positive skipped arc. Replacing all excursions by those arcs gives a positive traversal of $\partial K$ with total increment $2\pi$, since shared edges also have positive orientation. Each ray from the chosen interior point meets the convex boundary once, so this traversal covers it once. Subtracting the boundary of $K$ from the main loop now gives the sum of the closed excursions as oriented chains. Winding numbers give disjoint interiors and exact addition of areas. Call these regions pockets. If the main loop misses $K$, take the region between the two loops as a single enclosing pocket skipping all of $\partial K$. Other filled components are detached pockets with zero skipped length.
 

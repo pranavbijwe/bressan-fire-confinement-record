@@ -169,13 +169,13 @@ The remaining deficit $\Delta_{\mathrm{p}}$ is exactly what the exterior-pocket 
 
 ### Lemma A3 (three-isoperimetric overflow floor)
 
-For any finite-perimeter raw pair $E\subset D$ with $K=\operatorname{conv}(E)$ of area $m_K$, filled polygon $W$ of area $V_W$, and raw scaled areas $m_E=|E|$, $V_D=|D|$, slicing gives $P(E)\ge P(K)\ge2\sqrt{\pi m_K}$, $P(D)\ge2\sqrt{\pi V_W}$, and $P(D\setminus E)\ge2\sqrt{\pi(V_D-m_E)}$. With
+For any finite-perimeter raw pair $E\subset D$ with $K=\mathrm{conv}(E)$ of area $m_K$, filled polygon $W$ of area $V_W$, and raw scaled areas $m_E=|E|$, $V_D=|D|$, slicing gives $P(E)\ge P(K)\ge2\sqrt{\pi m_K}$, $P(D)\ge2\sqrt{\pi V_W}$, and $P(D\setminus E)\ge2\sqrt{\pi(V_D-m_E)}$. With
 $$w_1=\frac{\alpha+A-1}{2}=\frac{18}{25},\quad w_2=\frac{\alpha+1-A}{2}=\frac{57}{100},\quad w_3=\frac{A+1-\alpha}{2}=\frac{43}{100},$$
 the exact identity of Lean theorem `v28_lemma_a3_identity` gives
 $$\alpha L_{10}+A L_{12}+L_{20}=w_1(L_{10}+L_{12})+w_2(L_{10}+L_{20})+w_3(L_{12}+L_{20}),$$
 hence for the raw boundary cost $Q_*(E,D)$ (before passing to $(K,W)$),
 $$Q_*(E,D)\ge2\sqrt\pi\left(w_1\sqrt{m_K}+w_2\sqrt{V_D}+w_3\sqrt{V_D-m_E}\right).\tag{9}$$
-Since raw masses satisfy $m_E\le M_b$ and $V_D\ge1$ by (2b), $V_D-m_E\ge1-M_b$ and $V_D\ge1$. Therefore, for all raw pairs with $m_K=|\operatorname{conv}(E)|\ge M_g$, (9) and monotonicity (`v28_A3_monotone`) give
+Since raw masses satisfy $m_E\le M_b$ and $V_D\ge1$ by (2b), $V_D-m_E\ge1-M_b$ and $V_D\ge1$. Therefore, for all raw pairs with $m_K=|\mathrm{conv}(E)|\ge M_g$, (9) and monotonicity (`v28_A3_monotone`) give
 $$Q_*(E,D)\ge2\sqrt\pi\left(w_1\sqrt{M_g}+w_2+w_3\sqrt{1-M_b}\right)
 =\mathrm{cap}+0.0041750244\ldots>\mathrm{cap}\ge\mathcal T_{\mathrm{cl}}.$$
 This closes all $m_K\ge M_g$ with no compactness or regularity hypothesis. Combined with the direct cap at $V_W\ge U_g$, all remaining configurations lie in the closed box
